@@ -1,0 +1,30 @@
+
+local gpu = peripheral.find("directgpu")
+
+if not gpu then
+    error("DirectGPU not found!")
+end
+
+local display = gpu.autoDetectAndCreateDisplay()
+
+if not display then
+    error("Display creation failed!")
+end
+
+gpu.clear(display, 15, 15, 25)
+
+gpu.fillRect(display, 10, 10, 100, 40, 255, 0, 0)
+gpu.fillRect(display, 120, 10, 100, 40, 0, 255, 0)
+gpu.fillRect(display, 230, 10, 100, 40, 0, 0, 255)
+
+gpu.drawText(
+    display,
+    "DirectGPU TEST",
+    10, 70,
+    255, 255, 255,
+    "Arial", 20, "bold"
+)
+
+gpu.updateDisplay(display)
+
+print("2D rendering test completed")
