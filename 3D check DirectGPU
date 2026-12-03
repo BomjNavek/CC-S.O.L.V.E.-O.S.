@@ -1,0 +1,32 @@
+
+local gpu = peripheral.find("directgpu")
+local display = gpu.autoDetectAndCreateDisplay()
+
+gpu.setupCamera(display, 60, 0.1, 1000)
+gpu.setCameraPosition(display, 0, 2, 5)
+
+gpu.addAmbientLight(display, 60, 60, 60, 0.3)
+gpu.addDirectionalLight(
+    display, 0, -1, 0,
+    255, 255, 255, 0.8
+)
+
+local rotation = 0
+
+while true do
+    gpu.clear(display, 10, 10, 20)
+    gpu.clearZBuffer(display)
+
+    gpu.drawCube(
+        display,
+        0, 0, 0,
+        2,
+        rotation, rotation, 0,
+        255, 120, 120
+    )
+
+    gpu.updateDisplay(display)
+
+    rotation = rotation + 2
+    sleep(0.05)
+end
